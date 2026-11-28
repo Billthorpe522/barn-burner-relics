@@ -95,8 +95,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3033070480361481": {
         "variantId": "47239366901807",
-        "approvedPrice": 1505,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3033055007029695": {
         "variantId": "47239366934575",
@@ -130,8 +130,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3032925693709293": {
         "variantId": "47239299301423",
-        "approvedPrice": 695,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3032914770377052": {
         "variantId": "47239299334191",
@@ -150,8 +150,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3030279243973938": {
         "variantId": "47239299432495",
-        "approvedPrice": 180,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3030276697307526": {
         "variantId": "47239299498031",
@@ -160,8 +160,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3016511992017330": {
         "variantId": "47239300087855",
-        "approvedPrice": 1065,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3012812012387328": {
         "variantId": "47239300284463",
@@ -170,13 +170,13 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3012805459054650": {
         "variantId": "47239300481071",
-        "approvedPrice": 525,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3011641629171033": {
       "variantId": "47129890717743",
-      "approvedPrice": 480,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "facebook-3011632755838587": {
       "variantId": "47129891045423",
@@ -185,13 +185,13 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3011627335839129": {
       "variantId": "47129891110959",
-      "approvedPrice": 800,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "facebook-3011619809173215": {
       "variantId": "47129891176495",
-      "approvedPrice": 960,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "facebook-2981264692208727": {
       "variantId": "46897145872431",
@@ -210,8 +210,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-2980071488994714": {
       "variantId": "46855038402607",
-      "approvedPrice": 2490,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "rectangular-gorget-ohio-20260919": {
       "variantId": "46247883309103",
@@ -285,8 +285,8 @@ window.BBR_SHOPIFY = {
     },
     "caddo-bird-points-frame-001": {
       "variantId": "46153449078831",
-      "approvedPrice": 3255,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "dalton-pitkin-green-co-ar-001": {
       "variantId": "46153454813231",
@@ -460,8 +460,8 @@ window.BBR_SHOPIFY = {
     },
     "ebay-267794489687": {
       "variantId": "46248167079983",
-      "approvedPrice": 2800,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "ebay-267794602560": {
       "variantId": "46248167112751",
@@ -535,8 +535,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-2988048978196965": {
       "variantId": "46993735647279",
-      "approvedPrice": 745,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "facebook-2988044341530762": {
       "variantId": "46993735680047",
