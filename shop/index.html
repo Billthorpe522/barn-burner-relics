@@ -357,6 +357,19 @@
             transition: background 0.15s, color 0.15s;
         }
         .reserve-btn:hover { background: var(--gold); color: var(--bg); }
+        .purchase-options { width: 100%; }
+        .purchase-actions { display: flex; flex-wrap: wrap; align-items: stretch; gap: 8px; }
+        .purchase-actions .reserve-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-decoration: none; line-height: 1.35; }
+        .purchase-actions.has-direct-offer .reserve-btn { font-size: 13px; letter-spacing: 0.02em; padding: 10px 12px; }
+        .purchase-actions.has-direct-offer .buy-now-btn { background: var(--gold); color: var(--bg); }
+        .purchase-actions.has-direct-offer .buy-now-btn:hover { background: var(--cream); border-color: var(--cream); }
+        .direct-offer-btn { gap: 7px; }
+        .bbr-theme .purchase-actions .direct-offer-btn { background: transparent; color: var(--gold); border-color: var(--gold); }
+        .bbr-theme .purchase-actions .direct-offer-btn:hover { background: rgba(212,175,89,0.12); color: var(--cream); }
+        .direct-offer-btn svg { flex-shrink: 0; }
+        .purchase-actions .reserve-btn:focus-visible { outline: 2px solid var(--cream); outline-offset: 3px; }
+        .direct-offer-note { margin: 10px 0 0; color: var(--text-dim); font: 13px/1.55 -apple-system, BlinkMacSystemFont, Arial, sans-serif; }
+        .direct-offer-note strong { color: var(--cream); font-weight: 500; }
 
         /* Mobile */
         @media (max-width: 420px) {
@@ -656,7 +669,9 @@
         .bbr-shop .photo-overlay.detail-page { overflow: visible; overscroll-behavior: auto; position: static; display: flex; flex-direction: column; gap: 24px; background: transparent; backdrop-filter: none; padding: 36px 20px; }
         .detail-page .photo-overlay-inner { max-height: none; }
         .collection-back { color: var(--gold); align-self: flex-start; font-size: 18px; }
-        .detail-purchase { display: flex; align-items: center; gap: 24px; font-size: 26px; color: var(--gold); }
+        .detail-purchase { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; font-size: 26px; color: var(--gold); }
+        .detail-purchase .purchase-options { flex: 1 1 300px; }
+        .detail-purchase .direct-offer-note { max-width: 480px; font-size: 14px; }
         .detail-page .photo-overlay-desc { overflow: visible; max-height: none; }
         .bbr-thumb[aria-pressed="true"] img { border-color: var(--gold); }
     </style>
@@ -776,6 +791,8 @@
 <script src="/shop/listing-textures.js?v=20261030"></script>
 <script>
 const STORE_EMAIL = 'bbryoutube@gmail.com';
+// Direct-offer settings are separate from the general inquiry inbox and checkout prices.
+const DIRECT_OFFER = { minimumPrice: 10000, discountPercent: 10, email: 'nickgatses1@gmail.com', includeSaleItems: true };
 
 const PRODUCTS = [
     {
@@ -4159,6 +4176,32 @@ function getProductPriceHtml(product) {
         ? money(product.price) : product.price_display);
 }
 
+function qualifiesForDirectOffer(product) {
+    return !!product && product.availability === 'available' &&
+        Number.isFinite(product.price) && product.price > DIRECT_OFFER.minimumPrice &&
+        product.tag !== 'Sold' && product.price_display !== 'Sold' && product.price_display !== 'Inquire' &&
+        (DIRECT_OFFER.includeSaleItems || !hasSalePrice(product));
+}
+
+function getDirectOfferEmailUrl(product) {
+    if (!qualifiesForDirectOffer(product)) return null;
+    const itemUrl = `https://barnburnerrelics.net/shop/?item=${encodeURIComponent(product.id)}`;
+    const subject = `BBR direct purchase offer — #${product.collectionNumber} · ${product.title}`;
+    const body = `Hi Nick,\n\nI'm interested in arranging a direct purchase with the ${DIRECT_OFFER.discountPercent}% offer for:\n\n#${product.collectionNumber} · ${product.title}\nListed item price: $${product.price.toLocaleString('en-US')}\n${itemUrl}\n\nPlease confirm availability, the discounted item price, shipping, any applicable tax, and payment details.\n\nThank you!\n`;
+    return `mailto:${DIRECT_OFFER.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+}
+
+function getPurchaseActionsHtml(product) {
+    if (!product || product.availability !== 'available' || product.tag === 'Sold' || product.price_display === 'Sold') return '';
+    const checkoutUrl = getShopifyCheckoutUrl(product);
+    const offerUrl = getDirectOfferEmailUrl(product);
+    const buyButton = `<button class="reserve-btn buy-now-btn" onclick="purchaseOrInquire('${product.id}')">${checkoutUrl ? 'Buy now' : 'Email us'}</button>`;
+    const emailIcon = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg>';
+    const offerButton = offerUrl ? `<a class="reserve-btn direct-offer-btn" href="${escapeHtml(offerUrl)}" aria-label="Email Nick for ${DIRECT_OFFER.discountPercent}% off item ${product.collectionNumber}: ${escapeHtml(product.title)}">${emailIcon}<span>Email Nick · ${DIRECT_OFFER.discountPercent}% off</span></a>` : '';
+    const offerNote = offerUrl ? `<p class="direct-offer-note"><strong>${DIRECT_OFFER.discountPercent}% off the listed item price</strong> when arranged by email with Nick. Shipping and applicable tax are extra.</p>` : '';
+    return `<div class="purchase-options"><div class="purchase-actions${offerUrl ? ' has-direct-offer' : ''}">${buyButton}${offerButton}</div>${offerNote}</div>`;
+}
+
 function renderProducts() {
     const grid = document.getElementById('product-grid');
     grid.innerHTML = '';
@@ -4189,7 +4232,7 @@ function renderProducts() {
                     <div class="product-card-category">${safeCategory}</div>
                     <div class="product-card-footer">
                         <span class="product-card-price ${priceClass}">${priceHtml}</span>
-                        ${!isSold ? `<button class="reserve-btn" onclick="purchaseOrInquire('${p.id}')">${getShopifyCheckoutUrl(p) ? 'Buy now' : 'Email us'}</button>` : '<span class="sold-label">Sold</span>'}
+                        ${!isSold ? getPurchaseActionsHtml(p) : '<span class="sold-label">Sold</span>'}
                     </div>
                     <div class="card-reserve-sub">Select photo for full details</div>
                 </div>
@@ -4255,7 +4298,7 @@ function openPhotoOverlay(pid) {
     const back = overlay.querySelector('.photo-overlay-close');
     back.outerHTML = `<a class="collection-back" href="${escapeHtml(backUrl.pathname + backUrl.search)}">← Back to all listings</a>`;
     const sold = p.tag === 'Sold' || p.price_display === 'Sold';
-    desc.insertAdjacentHTML('beforebegin', `<div class="detail-purchase"><strong>${getProductPriceHtml(p)}</strong>${sold ? '' : `<button class="reserve-btn" onclick="purchaseOrInquire('${p.id}')">${getShopifyCheckoutUrl(p) ? 'Buy now' : 'Email us'}</button>`}</div>`);
+    desc.insertAdjacentHTML('beforebegin', `<div class="detail-purchase"><strong>${getProductPriceHtml(p)}</strong>${sold ? '' : getPurchaseActionsHtml(p)}</div>`);
     const panel = overlay.querySelector('.photo-overlay-inner');
     const gallery = document.createElement('div');
     gallery.className = 'detail-gallery';
