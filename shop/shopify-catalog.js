@@ -46,7 +46,7 @@ window.BBR_SHOPIFY = {
     "facebook-3043492722652590": {
         "variantId": "47282372968495",
         "approvedPrice": 580,
-        "ready": true
+        "ready": false
     },
     "facebook-3043484149320114": {
         "variantId": "47282373001263",
