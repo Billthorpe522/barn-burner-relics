@@ -40,6 +40,40 @@
 
 
 
+/* Each date opens its own photo gallery. */
+.past-auctions {
+    width: min(var(--bbr-width), calc(100% - 2 * var(--bbr-gutter)));
+    margin: 0 auto 3rem;
+}
+.bbr-gallery .past-auctions .section-label { margin: 0; padding: 0 0 1rem; }
+.past-auctions details { border-top: 1px solid var(--border); }
+.past-auctions details:last-child { border-bottom: 1px solid var(--border); }
+.past-auctions summary {
+    display: grid;
+    grid-template-columns: .65rem minmax(0, 1fr) auto;
+    gap: .9rem;
+    align-items: center;
+    padding: .9rem .35rem;
+    cursor: pointer;
+    color: var(--cream);
+    font: 1.125rem/1.4 var(--bbr-body);
+}
+.past-auctions summary::-webkit-details-marker { display: none; }
+.past-auctions summary::before {
+    content: "";
+    width: .45rem;
+    height: .45rem;
+    border: solid var(--gold);
+    border-width: 0 2px 2px 0;
+    transform: rotate(-45deg);
+}
+.past-auctions details[open] > summary::before { transform: rotate(45deg); }
+.past-auctions summary:hover { color: var(--gold); }
+.past-auctions summary:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.past-auctions .photo-count { color: var(--warm-grey); font: .875rem/1.5 var(--bbr-ui); }
+.bbr-gallery .past-auctions .photo-grid { margin: 0; padding: .5rem 0 1.5rem; }
+.past-auctions .tile-link:not(:has(img)) { padding: .75rem; color: var(--cream); }
+
 :root {
     --bg: #0d0d0d;
     --bg-soft: #14110e;
@@ -955,52 +989,192 @@
   </div>
 </div>
 
-<div class="section-label"><h2>Previous auction photos · November 30, 2026</h2><p>Tap any photo to see it full size.</p></div>
-<div class="photo-grid" id="november30PhotoGrid">
-  <div class="photo-tile auction-overview">
-    <span class="tile-number">Photo 01</span>
-    <a href="/gallery/img/2026-11-30/9842.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open auction photo 01 at full size">
-      <img src="/gallery/img/2026-11-30/9842.jpg" alt="Pottery bowl and stone artifacts displayed in front of certificates" loading="lazy" width="1280" height="964">
-    </a>
-  </div>
-  <div class="photo-tile">
-    <span class="tile-number">Photo 02</span>
-    <a href="/gallery/img/2026-11-30/9839.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open auction photo 02 at full size">
-      <img src="/gallery/img/2026-11-30/9839.jpg" alt="Stone points and red beads beside a framed display of stone artifacts" loading="lazy" width="964" height="1280">
-    </a>
-  </div>
-  <div class="photo-tile">
-    <span class="tile-number">Photo 03</span>
-    <a href="/gallery/img/2026-11-30/9840.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open auction photo 03 at full size">
-      <img src="/gallery/img/2026-11-30/9840.jpg" alt="Assorted stone points beneath a wooden display frame" loading="lazy" width="964" height="1280">
-    </a>
-  </div>
-  <div class="photo-tile lead-tile auction-overview">
-    <span class="tile-number">Photo 04</span>
-    <a href="/gallery/img/2026-11-30/9841.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open auction photo 04 at full size">
-      <img src="/gallery/img/2026-11-30/9841.jpg" alt="Six clay pipes in a case labeled Pamplin Trade Pipes" loading="lazy" width="1280" height="964">
-    </a>
-  </div>
-</div>
-<div class="section-label"><h2>Previous auction · November 28, 2026</h2></div>
-<div class="photo-grid">
-  <div class="photo-tile lead-tile auction-overview">
-    <a href="/gallery/img/2026-11-28/auction-preview.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open the November 28 auction photo at full size">
-      <img src="/gallery/img/2026-11-28/auction-preview.jpg" alt="November 28 auction preview: bannerstones, birdstones, pottery, beads, and other relics in a glass display case" loading="lazy" width="1280" height="964">
-    </a>
-  </div>
-</div>
-<div class="section-label"><h2>Previous auction photos · November 23, 2026</h2><p>Tap any photo below to see it full size.</p></div>
-<div class="photo-grid" id="november23PhotoGrid"><div class="photo-tile"><span class="tile-number">Photo 02</span><a href="/gallery/img/2026-11-23/02-6749517ae895.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Long pale stone point with handwritten markings full size"><img src="/gallery/img/2026-11-23/02-6749517ae895.jpg" alt="Long pale stone point with handwritten markings" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 03</span><a href="/gallery/img/2026-11-23/03-e495bde75dbb.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Small golden stone point full size"><img src="/gallery/img/2026-11-23/03-e495bde75dbb.jpg" alt="Small golden stone point" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 04</span><a href="/gallery/img/2026-11-23/04-2027ec745f40.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Slotted pale stone piece, front view full size"><img src="/gallery/img/2026-11-23/04-2027ec745f40.jpg" alt="Slotted pale stone piece, front view" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 05</span><a href="/gallery/img/2026-11-23/05-77f98d6e22cf.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Slotted pale stone piece, reverse view full size"><img src="/gallery/img/2026-11-23/05-77f98d6e22cf.jpg" alt="Slotted pale stone piece, reverse view" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 06</span><a href="/gallery/img/2026-11-23/06-bbd6a689d36c.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Broad pale notched stone point full size"><img src="/gallery/img/2026-11-23/06-bbd6a689d36c.jpg" alt="Broad pale notched stone point" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 07</span><a href="/gallery/img/2026-11-23/07-9ead07a9a572.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Broad gray-green stone point with collection labels full size"><img src="/gallery/img/2026-11-23/07-9ead07a9a572.jpg" alt="Broad gray-green stone point with collection labels" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 08</span><a href="/gallery/img/2026-11-23/08-b4d6de505c83.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Tan and gray stone point with a concave base full size"><img src="/gallery/img/2026-11-23/08-b4d6de505c83.jpg" alt="Tan and gray stone point with a concave base" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 09</span><a href="/gallery/img/2026-11-23/09-97fa50088507.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Long mottled golden stone blade full size"><img src="/gallery/img/2026-11-23/09-97fa50088507.jpg" alt="Long mottled golden stone blade" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 10</span><a href="/gallery/img/2026-11-23/10-934b9bc1ddfe.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Gray notched stone point full size"><img src="/gallery/img/2026-11-23/10-934b9bc1ddfe.jpg" alt="Gray notched stone point" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 11</span><a href="/gallery/img/2026-11-23/11-4f03afcd23f2.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Long narrow pale stone point with a collection label full size"><img src="/gallery/img/2026-11-23/11-4f03afcd23f2.jpg" alt="Long narrow pale stone point with a collection label" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 12</span><a href="/gallery/img/2026-11-23/12-22558a00d28b.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Broad cream-colored notched stone point full size"><img src="/gallery/img/2026-11-23/12-22558a00d28b.jpg" alt="Broad cream-colored notched stone point" loading="lazy" width="1536" height="2048"></a></div><div class="photo-tile"><span class="tile-number">Photo 13</span><a href="/gallery/img/2026-11-23/13-6df3757ed42e.jpg" target="_blank" rel="noopener" class="tile-link" aria-label="Open Broad cream-colored notched stone point, reverse side full size"><img src="/gallery/img/2026-11-23/13-6df3757ed42e.jpg" alt="Broad cream-colored notched stone point, reverse side" loading="lazy" width="1536" height="2048"></a></div></div>
-<div class="section-label"><h2>Previous auction · November 21, 2026</h2><p>A look back at Saturday’s lineup.</p></div>
-<div class="photo-grid"><div class="photo-tile lead-tile"><a href="/gallery/img/2026-11-21/auction-lineup.jpg" target="_blank" rel="noopener" class="tile-link"><img src="/gallery/img/2026-11-21/auction-lineup.jpg" alt="November 21 auction lineup" loading="lazy" width="1280" height="732"></a></div></div>
-
-<div class="section-label">
-    <h2>Previous auction · Kentucky Dam · November 14, 2026</h2>
-    <p>A look back at our Kentucky Dam lineup. These 22 photos are from November 14.</p>
-</div>
-
-<div class="photo-grid" id="photoGrid"></div>
+<section class="past-auctions" aria-labelledby="past-auctions-title">
+  <div class="section-label"><h2 id="past-auctions-title">Past auctions</h2><p>Choose a date to view its photos.</p></div>
+  <details>
+    <summary><span><time datetime="2026-11-30">November 30, 2026</time></span><span class="photo-count">4 photos</span></summary>
+    <div class="photo-grid" id="november30PhotoGrid">
+        <div class="photo-tile auction-overview">
+          <span class="tile-number">Photo 01</span>
+          <a class="tile-link" href="/gallery/img/2026-11-30/9842.jpg" target="_blank" rel="noopener" data-width="1280" data-height="964">Pottery bowl and stone artifacts displayed in front of certificates</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 02</span>
+          <a class="tile-link" href="/gallery/img/2026-11-30/9839.jpg" target="_blank" rel="noopener" data-width="964" data-height="1280">Stone points and red beads beside a framed display of stone artifacts</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 03</span>
+          <a class="tile-link" href="/gallery/img/2026-11-30/9840.jpg" target="_blank" rel="noopener" data-width="964" data-height="1280">Assorted stone points beneath a wooden display frame</a>
+        </div>
+        <div class="photo-tile lead-tile auction-overview">
+          <span class="tile-number">Photo 04</span>
+          <a class="tile-link" href="/gallery/img/2026-11-30/9841.jpg" target="_blank" rel="noopener" data-width="1280" data-height="964">Six clay pipes in a case labeled Pamplin Trade Pipes</a>
+        </div>
+    </div>
+  </details>
+  <details>
+    <summary><span><time datetime="2026-11-28">November 28, 2026</time></span><span class="photo-count">1 photo</span></summary>
+    <div class="photo-grid">
+        <div class="photo-tile lead-tile auction-overview">
+          <a class="tile-link" href="/gallery/img/2026-11-28/auction-preview.jpg" target="_blank" rel="noopener" data-width="1280" data-height="964">November 28 auction preview: bannerstones, birdstones, pottery, beads, and other relics in a glass display case</a>
+        </div>
+    </div>
+  </details>
+  <details>
+    <summary><span><time datetime="2026-11-23">November 23, 2026</time></span><span class="photo-count">12 photos</span></summary>
+    <div class="photo-grid" id="november23PhotoGrid">
+        <div class="photo-tile">
+          <span class="tile-number">Photo 02</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/02-6749517ae895.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Long pale stone point with handwritten markings</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 03</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/03-e495bde75dbb.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Small golden stone point</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 04</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/04-2027ec745f40.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Slotted pale stone piece, front view</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 05</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/05-77f98d6e22cf.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Slotted pale stone piece, reverse view</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 06</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/06-bbd6a689d36c.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Broad pale notched stone point</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 07</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/07-9ead07a9a572.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Broad gray-green stone point with collection labels</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 08</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/08-b4d6de505c83.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Tan and gray stone point with a concave base</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 09</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/09-97fa50088507.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Long mottled golden stone blade</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 10</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/10-934b9bc1ddfe.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Gray notched stone point</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 11</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/11-4f03afcd23f2.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Long narrow pale stone point with a collection label</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 12</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/12-22558a00d28b.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Broad cream-colored notched stone point</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 13</span>
+          <a class="tile-link" href="/gallery/img/2026-11-23/13-6df3757ed42e.jpg" target="_blank" rel="noopener" data-width="1536" data-height="2048">Broad cream-colored notched stone point, reverse side</a>
+        </div>
+    </div>
+  </details>
+  <details>
+    <summary><span><time datetime="2026-11-21">November 21, 2026</time></span><span class="photo-count">1 photo</span></summary>
+    <div class="photo-grid">
+        <div class="photo-tile lead-tile">
+          <a class="tile-link" href="/gallery/img/2026-11-21/auction-lineup.jpg" target="_blank" rel="noopener" data-width="1280" data-height="732">November 21 auction lineup</a>
+        </div>
+    </div>
+  </details>
+  <details>
+    <summary><span><time datetime="2026-11-14">November 14, 2026</time> &middot; Kentucky Dam</span><span class="photo-count">22 photos</span></summary>
+    <div class="photo-grid" id="photoGrid">
+        <div class="photo-tile">
+          <span class="tile-number">Photo 01</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/01-points-frame.jpg" target="_blank" rel="noopener" data-width="2400" data-height="1600" data-thumbnail="/gallery/img/2026-11-14/thumbs/01-points-frame.jpg">Complete framed selection of flint points</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 02</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/02-points-left.jpg" target="_blank" rel="noopener" data-width="1600" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/02-points-left.jpg">Flint points — left side and handwritten labels</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 03</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/03-points-center.jpg" target="_blank" rel="noopener" data-width="1600" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/03-points-center.jpg">Flint points — center detail</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 04</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/04-points-right.jpg" target="_blank" rel="noopener" data-width="1600" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/04-points-right.jpg">Flint points — right side detail</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 06</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/06-flint-and-slate-overview.jpg" target="_blank" rel="noopener" data-width="2400" data-height="1807" data-thumbnail="/gallery/img/2026-11-14/thumbs/06-flint-and-slate-overview.jpg">Flint and slate pieces arranged together</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 07</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/07-large-flint-points.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/07-large-flint-points.jpg">Two large flint points, close-up</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 08</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/08-banded-slate-detail.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/08-banded-slate-detail.jpg">Banded slate piece, close-up</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 09</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/09-slate-selection.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/09-slate-selection.jpg">Slate pieces and red stone piece in a display case</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 10</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/10-inscribed-slate.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/10-inscribed-slate.jpg">Slate piece showing its handwritten collection markings</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 11</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/11-white-flint-point.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/11-white-flint-point.jpg">White flint point, close-up</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 12</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/12-boatstone-detail.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/12-boatstone-detail.jpg">Banded slate boatstone, close-up</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 13</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/13-inlaid-pipe.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/13-inlaid-pipe.jpg">Inlaid pipe, full view</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 14</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/14-inlaid-pipe-bowl.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/14-inlaid-pipe-bowl.jpg">Inlaid pipe bowl and decorative detail</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 15</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/15-green-frame-left.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/15-green-frame-left.jpg">Points in the green-lined display, left side</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 16</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/16-green-frame-right.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/16-green-frame-right.jpg">Points and drilled slate piece in the green-lined display</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 17</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/17-green-frame-detail.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/17-green-frame-detail.jpg">Angled detail of points and drilled slate piece</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 18</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/18-discoidal-front.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/18-discoidal-front.jpg">Stone discoidal, front view</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 19</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/19-discoidal-side.jpg" target="_blank" rel="noopener" data-width="1807" data-height="2400" data-thumbnail="/gallery/img/2026-11-14/thumbs/19-discoidal-side.jpg">Stone discoidal, side view</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 20</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/20-discoidal-surface.jpg" target="_blank" rel="noopener" data-width="2400" data-height="1600" data-thumbnail="/gallery/img/2026-11-14/thumbs/20-discoidal-surface.jpg">Stone discoidal, close view of its surface</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 21</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/21-auction-addition-8965.jpg" target="_blank" rel="noopener" data-width="961" data-height="1280">Long brown stone blade held in hand outdoors</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 22</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/22-auction-addition-8964.jpg" target="_blank" rel="noopener" data-width="960" data-height="1280">Golden-brown stone blade held in hand outdoors</a>
+        </div>
+        <div class="photo-tile">
+          <span class="tile-number">Photo 23</span>
+          <a class="tile-link" href="/gallery/img/2026-11-14/23-auction-addition-8963.jpg" target="_blank" rel="noopener" data-width="960" data-height="1280">Framed display of stone points and blades</a>
+        </div>
+    </div>
+  </details>
+</section>
 
 <!-- Quiet CTA: Nick is looking to buy collections + does appraisals.
      Mirrors the services-cta block on the main site. Sits just above the
@@ -1031,227 +1205,22 @@
 </footer>
 
 <script>
-    // Kentucky Dam: selected Canon and phone photos for November 14, 2026.
-    const galleryPhotos = [
-    {
-        "src": "/gallery/img/2026-11-14/01-points-frame.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/01-points-frame.jpg",
-        "title": "Complete framed selection of flint points",
-        "width": 2400,
-        "height": 1600,
-        "number": 1
-    },
-    {
-        "src": "/gallery/img/2026-11-14/02-points-left.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/02-points-left.jpg",
-        "title": "Flint points — left side and handwritten labels",
-        "width": 1600,
-        "height": 2400,
-        "number": 2
-    },
-    {
-        "src": "/gallery/img/2026-11-14/03-points-center.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/03-points-center.jpg",
-        "title": "Flint points — center detail",
-        "width": 1600,
-        "height": 2400,
-        "number": 3
-    },
-    {
-        "src": "/gallery/img/2026-11-14/04-points-right.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/04-points-right.jpg",
-        "title": "Flint points — right side detail",
-        "width": 1600,
-        "height": 2400,
-        "number": 4
-    },
-    {
-        "src": "/gallery/img/2026-11-14/06-flint-and-slate-overview.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/06-flint-and-slate-overview.jpg",
-        "title": "Flint and slate pieces arranged together",
-        "width": 2400,
-        "height": 1807,
-        "number": 6
-    },
-    {
-        "src": "/gallery/img/2026-11-14/07-large-flint-points.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/07-large-flint-points.jpg",
-        "title": "Two large flint points, close-up",
-        "width": 1807,
-        "height": 2400,
-        "number": 7
-    },
-    {
-        "src": "/gallery/img/2026-11-14/08-banded-slate-detail.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/08-banded-slate-detail.jpg",
-        "title": "Banded slate piece, close-up",
-        "width": 1807,
-        "height": 2400,
-        "number": 8
-    },
-    {
-        "src": "/gallery/img/2026-11-14/09-slate-selection.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/09-slate-selection.jpg",
-        "title": "Slate pieces and red stone piece in a display case",
-        "width": 1807,
-        "height": 2400,
-        "number": 9
-    },
-    {
-        "src": "/gallery/img/2026-11-14/10-inscribed-slate.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/10-inscribed-slate.jpg",
-        "title": "Slate piece showing its handwritten collection markings",
-        "width": 1807,
-        "height": 2400,
-        "number": 10
-    },
-    {
-        "src": "/gallery/img/2026-11-14/11-white-flint-point.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/11-white-flint-point.jpg",
-        "title": "White flint point, close-up",
-        "width": 1807,
-        "height": 2400,
-        "number": 11
-    },
-    {
-        "src": "/gallery/img/2026-11-14/12-boatstone-detail.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/12-boatstone-detail.jpg",
-        "title": "Banded slate boatstone, close-up",
-        "width": 1807,
-        "height": 2400,
-        "number": 12
-    },
-    {
-        "src": "/gallery/img/2026-11-14/13-inlaid-pipe.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/13-inlaid-pipe.jpg",
-        "title": "Inlaid pipe, full view",
-        "width": 1807,
-        "height": 2400,
-        "number": 13
-    },
-    {
-        "src": "/gallery/img/2026-11-14/14-inlaid-pipe-bowl.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/14-inlaid-pipe-bowl.jpg",
-        "title": "Inlaid pipe bowl and decorative detail",
-        "width": 1807,
-        "height": 2400,
-        "number": 14
-    },
-    {
-        "src": "/gallery/img/2026-11-14/15-green-frame-left.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/15-green-frame-left.jpg",
-        "title": "Points in the green-lined display, left side",
-        "width": 1807,
-        "height": 2400,
-        "number": 15
-    },
-    {
-        "src": "/gallery/img/2026-11-14/16-green-frame-right.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/16-green-frame-right.jpg",
-        "title": "Points and drilled slate piece in the green-lined display",
-        "width": 1807,
-        "height": 2400,
-        "number": 16
-    },
-    {
-        "src": "/gallery/img/2026-11-14/17-green-frame-detail.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/17-green-frame-detail.jpg",
-        "title": "Angled detail of points and drilled slate piece",
-        "width": 1807,
-        "height": 2400,
-        "number": 17
-    },
-    {
-        "src": "/gallery/img/2026-11-14/18-discoidal-front.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/18-discoidal-front.jpg",
-        "title": "Stone discoidal, front view",
-        "width": 1807,
-        "height": 2400,
-        "number": 18
-    },
-    {
-        "src": "/gallery/img/2026-11-14/19-discoidal-side.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/19-discoidal-side.jpg",
-        "title": "Stone discoidal, side view",
-        "width": 1807,
-        "height": 2400,
-        "number": 19
-    },
-    {
-        "src": "/gallery/img/2026-11-14/20-discoidal-surface.jpg",
-        "thumbnail": "/gallery/img/2026-11-14/thumbs/20-discoidal-surface.jpg",
-        "title": "Stone discoidal, close view of its surface",
-        "width": 2400,
-        "height": 1600,
-        "number": 20
-    },
-    {
-        "src": "/gallery/img/2026-11-14/21-auction-addition-8965.jpg",
-        "title": "Long brown stone blade held in hand outdoors",
-        "width": 961,
-        "height": 1280,
-        "number": 21
-    },
-    {
-        "src": "/gallery/img/2026-11-14/22-auction-addition-8964.jpg",
-        "title": "Golden-brown stone blade held in hand outdoors",
-        "width": 960,
-        "height": 1280,
-        "number": 22
-    },
-    {
-        "src": "/gallery/img/2026-11-14/23-auction-addition-8963.jpg",
-        "title": "Framed display of stone points and blades",
-        "width": 960,
-        "height": 1280,
-        "number": 23
+    // Keep full-size links available without JavaScript. Create previews only on first expansion.
+    for (const auction of document.querySelectorAll('.past-auctions details')) {
+        function loadPhotos() {
+            if (!auction.open) return;
+            for (const link of auction.querySelectorAll('.tile-link')) {
+                const image = new Image(Number(link.dataset.width), Number(link.dataset.height));
+                image.alt = link.textContent.trim();
+                image.loading = 'lazy';
+                image.src = link.dataset.thumbnail || link.href;
+                link.replaceChildren(image);
+            }
+            auction.removeEventListener('toggle', loadPhotos);
+        }
+        auction.addEventListener('toggle', loadPhotos);
+        loadPhotos();
     }
-];
-
-    // Sort active pieces first (preserving their order), then sold
-    // pieces (preserving their order). Stable sort — manual implementation
-    // since Array.prototype.sort isn't guaranteed stable in older engines.
-    const activePhotos = galleryPhotos.filter(p => p.status !== 'sold');
-    const soldPhotos = galleryPhotos.filter(p => p.status === 'sold');
-    const sortedPhotos = activePhotos.concat(soldPhotos);
-
-    const grid = document.getElementById('photoGrid');
-    grid.innerHTML = sortedPhotos.map((p, idx) => {
-        const isLead = p.lead === true;
-        const isSold = p.status === 'sold';
-        const classes = 'photo-tile' + (isLead ? ' lead-tile' : '') + (isSold ? ' sold-tile' : '');
-        const leadTagHtml = ''; // "Lead Photo · Monday" tag removed per request — lead-tile styling (gold border, full-width) preserved
-        const soldTagHtml = isSold ? '<span class="sold-tag">Sold</span>' : '';
-        const runTimeTagHtml = p.runTime ? `<span class="run-time-tag">${p.runTime}</span>` : '';
-        return `
-        <div class="${classes}">
-            ${leadTagHtml}
-            ${soldTagHtml}
-            ${runTimeTagHtml}
-            <span class="tile-number">Photo ${String(p.number || idx + 2).padStart(2, '0')}</span>
-            <a href="${p.src}" target="_blank" rel="noopener" class="tile-link" aria-label="Open ${p.title || 'auction photo ' + (idx + 1)} full size in a new tab">
-                <img src="${p.thumbnail || p.src}" alt="${p.title || 'Auction overview photo ' + (idx + 1)}" loading="lazy" width="${p.width || 1280}" height="${p.height || 853}">
-            </a>
-        </div>
-    `;
-    }).join('');
-
-    let lightboxIndex = 0;
-
-    // Lightbox removed — tiles now open full-size in a new tab via target="_blank"
-    // Keeping the function stubs so nothing breaks if referenced elsewhere.
-    function openLightbox(idx) {
-        lightboxIndex = idx;
-        window.open(galleryPhotos[idx].src, '_blank');
-    }
-
-    function showLightbox() {}
-    function closeLightbox() {}
-    function navigateLightbox(direction) {}
-
-    document.addEventListener('keydown', e => {
-        if (e.key === 'Escape') closeLightbox();
-    });
 
     // Show the next confirmed weekly auction and keep its date and countdown in sync.
     if (!document.getElementById('countdown').hidden) {
