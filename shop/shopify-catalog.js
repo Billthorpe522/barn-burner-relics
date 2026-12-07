@@ -58,11 +58,6 @@ window.BBR_SHOPIFY = {
         "approvedPrice": 195,
         "ready": true
     },
-    "book-birth-of-a-culture-putty-ham-2003": {
-        "variantId": "47256586682415",
-        "approvedPrice": 150,
-        "ready": true
-    },
     "book-legends-prehistoric-art-vol-1-onken-2000": {
         "variantId": "47256586715183",
         "approvedPrice": 95,
