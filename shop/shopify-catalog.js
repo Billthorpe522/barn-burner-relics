@@ -3,6 +3,11 @@ window.BBR_SHOPIFY = {
   "enabled": true,
   "domain": "0fde0c-md.myshopify.com",
   "products": {
+    "wisconsin-winged-bannerstone-newberry-county-south-carolina": {
+      "variantId": "47346392858671",
+      "approvedPrice": 5940,
+      "ready": true
+    },
     "facebook-3043546415980554": {
         "variantId": "47282372575279",
         "approvedPrice": 1600,
