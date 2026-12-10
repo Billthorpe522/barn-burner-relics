@@ -3,6 +3,7 @@ window.BBR_SHOPIFY = {
   "enabled": true,
   "domain": "0fde0c-md.myshopify.com",
   "products": {
+    "wyandot-county-slate-geniculate-bannerstone": {"variantId": "47389699801135", "approvedPrice": 5930, "ready": true},
     "wisconsin-winged-bannerstone-newberry-county-south-carolina": {
       "variantId": "47346392858671",
       "approvedPrice": 5940,
