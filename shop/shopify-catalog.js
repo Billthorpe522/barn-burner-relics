@@ -3,6 +3,51 @@ window.BBR_SHOPIFY = {
   "enabled": true,
   "domain": "0fde0c-md.myshopify.com",
   "products": {
+    "facebook-3061829930818869": {
+        "variantId": "47409616027695",
+        "approvedPrice": 810,
+        "ready": true
+    },
+    "facebook-3061826434152552": {
+        "variantId": "47409616060463",
+        "approvedPrice": 215,
+        "ready": true
+    },
+    "facebook-3061822844152911": {
+        "variantId": "47409616093231",
+        "approvedPrice": 975,
+        "ready": true
+    },
+    "facebook-3061795077489021": {
+        "variantId": "47409616125999",
+        "approvedPrice": 2155,
+        "ready": true
+    },
+    "facebook-3061787934156402": {
+        "variantId": "47409616158767",
+        "approvedPrice": 945,
+        "ready": true
+    },
+    "facebook-3061785064156689": {
+        "variantId": "47409617010735",
+        "approvedPrice": 320,
+        "ready": true
+    },
+    "facebook-3061777294157466": {
+        "variantId": "47409617371183",
+        "approvedPrice": 920,
+        "ready": true
+    },
+    "facebook-3061771297491399": {
+        "variantId": "47409617731631",
+        "approvedPrice": 1350,
+        "ready": true
+    },
+    "facebook-3061781537490375": {
+        "variantId": "47409618649135",
+        "approvedPrice": 755,
+        "ready": true
+    },
     "wyandot-county-slate-geniculate-bannerstone": {"variantId": "47389699801135", "approvedPrice": 5930, "ready": true},
     "wisconsin-winged-bannerstone-newberry-county-south-carolina": {
       "variantId": "47346392858671",
