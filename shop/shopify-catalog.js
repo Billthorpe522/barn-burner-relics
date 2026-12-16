@@ -45,8 +45,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3061781537490375": {
         "variantId": "47409618649135",
-        "approvedPrice": 755,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "wyandot-county-slate-geniculate-bannerstone": {"variantId": "47389699801135", "approvedPrice": 5930, "ready": true},
     "wisconsin-winged-bannerstone-newberry-county-south-carolina": {
@@ -66,8 +66,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3043524122649450": {
         "variantId": "47282372640815",
-        "approvedPrice": 235,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3043520645983131": {
         "variantId": "47282372673583",
@@ -101,8 +101,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3043484149320114": {
         "variantId": "47282373001263",
-        "approvedPrice": 180,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "book-legends-prehistoric-art-vol-1-onken-2000": {
         "variantId": "47256586715183",
@@ -146,13 +146,13 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3032969620371567": {
         "variantId": "47239366967343",
-        "approvedPrice": 1500,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3032953173706545": {
         "variantId": "47239367000111",
-        "approvedPrice": 960,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3032948017040394": {
         "variantId": "47239299006511",
@@ -176,8 +176,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3032914770377052": {
         "variantId": "47239299334191",
-        "approvedPrice": 745,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3032908790377650": {
         "variantId": "47239299366959",
@@ -196,8 +196,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3030276697307526": {
         "variantId": "47239299498031",
-        "approvedPrice": 1930,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3016511992017330": {
         "variantId": "47239300087855",
@@ -206,8 +206,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3012812012387328": {
         "variantId": "47239300284463",
-        "approvedPrice": 1605,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3012805459054650": {
         "variantId": "47239300481071",
@@ -456,8 +456,8 @@ window.BBR_SHOPIFY = {
     },
     "ebay-267794712027": {
       "variantId": "46248165867567",
-      "approvedPrice": 2000,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "ebay-267794498461": {
       "variantId": "46248165900335",
@@ -586,8 +586,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-2988036831531513": {
       "variantId": "46993735712815",
-      "approvedPrice": 1185,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     },
     "facebook-2988031738198689": {
       "variantId": "46993735745583",
@@ -606,8 +606,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-2981262098875653": {
       "variantId": "46993735843887",
-      "approvedPrice": 1585,
-      "ready": true
+      "approvedPrice": null,
+      "ready": false
     }
   }
 };
