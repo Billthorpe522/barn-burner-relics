@@ -104,11 +104,6 @@ window.BBR_SHOPIFY = {
         "approvedPrice": 180,
         "ready": true
     },
-    "book-archaic-bannerstone-lutz-2000": {
-        "variantId": "47256586649647",
-        "approvedPrice": 195,
-        "ready": true
-    },
     "book-legends-prehistoric-art-vol-1-onken-2000": {
         "variantId": "47256586715183",
         "approvedPrice": 95,
