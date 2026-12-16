@@ -5,18 +5,18 @@ window.BBR_SHOPIFY = {
   "products": {
     "facebook-3061829930818869": {
         "variantId": "47409616027695",
-        "approvedPrice": 810,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3061826434152552": {
         "variantId": "47409616060463",
-        "approvedPrice": 215,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3061822844152911": {
         "variantId": "47409616093231",
-        "approvedPrice": 975,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3061795077489021": {
         "variantId": "47409616125999",
@@ -25,13 +25,13 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3061787934156402": {
         "variantId": "47409616158767",
-        "approvedPrice": 945,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3061785064156689": {
         "variantId": "47409617010735",
-        "approvedPrice": 320,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3061777294157466": {
         "variantId": "47409617371183",
@@ -71,8 +71,8 @@ window.BBR_SHOPIFY = {
     },
     "facebook-3043520645983131": {
         "variantId": "47282372673583",
-        "approvedPrice": 310,
-        "ready": true
+        "approvedPrice": null,
+        "ready": false
     },
     "facebook-3043517775983418": {
         "variantId": "47282372706351",
