@@ -119,79 +119,26 @@
             .hero h1 { font-size: clamp(32px, 8vw, 44px); }
         }
 
-        /* Sort bar */
-        .sort-bar {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px 32px;
-            display: flex;
-            align-items: center;
-            gap: 16px;
-            flex-wrap: wrap;
+        .collection-controls {
+            max-width: 1280px; margin: 0 auto; padding: 0 24px 28px;
+            display: flex; align-items: flex-end; flex-wrap: wrap; gap: 12px 24px;
+            font: 1rem/1.3 -apple-system, BlinkMacSystemFont, Arial, sans-serif;
         }
-        .sort-bar-label {
-            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-            font-size: 14px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--text-dim);
+        .collection-views { display: inline-flex; margin-right: auto; }
+        .collection-views button, .collection-controls select {
+            min-height: 44px; padding: 8px 12px; font: inherit;
+            color: var(--text); background: var(--bg); border: 1px solid var(--border);
         }
-        .sort-btn {
-            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            background: transparent;
-            border: 1px solid var(--border);
-            padding: 8px 16px;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: color 0.15s, border-color 0.15s, background 0.15s;
-        }
-        .sort-btn:hover { color: var(--gold); border-color: var(--border-hover); }
-        .sort-btn.active {
-            color: var(--bg);
-            background: var(--gold);
-            border-color: var(--gold);
-        }
-        /* Filter bar */
-        .filter-bar {
-            max-width: 1280px;
-            margin: 0 auto;
-            padding: 0 24px 24px;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            flex-wrap: wrap;
-        }
-        .filter-bar-label {
-            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-            font-size: 14px;
-            letter-spacing: 1.5px;
-            text-transform: uppercase;
-            color: var(--text-dim);
-        }
-        .filter-btn {
-            font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            color: var(--text-dim);
-            background: transparent;
-            border: 1px solid var(--border);
-            padding: 8px 16px;
-            border-radius: 2px;
-            cursor: pointer;
-            transition: color 0.15s, border-color 0.15s, background 0.15s;
-        }
-        .filter-btn:hover { color: var(--gold); border-color: var(--border-hover); }
-        .filter-btn.active {
-            color: var(--bg);
-            background: var(--gold);
-            border-color: var(--gold);
+        .collection-views button { cursor: pointer; }
+        .collection-views button + button { border-left: 0; }
+        .collection-views button[aria-pressed="true"] { background: var(--gold); color: var(--bg); }
+        .collection-controls label { display: grid; gap: 4px; font-size: .875rem; color: var(--text-dim); }
+        .collection-controls select { max-width: 100%; color-scheme: dark; }
+        .collection-controls :focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+        @media (max-width: 600px) {
+            .collection-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+            .collection-views { grid-column: 1 / -1; }
+            .collection-controls select { width: 100%; }
         }
         .product-card-category {
             font-family: -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -697,7 +644,7 @@
 <main id="main" tabindex="-1">
 <noscript><p style="padding:1.5rem;text-align:center">Enable JavaScript to browse the collection. <a href="/contact-us/">Contact us</a> for help.</p></noscript>
 <section class="hero">
-    <span class="hero-eyebrow">The Collection · Available Now</span>
+    <span class="hero-eyebrow">The Collection</span>
     <h1>Real pieces.<br><em>Real provenance.</em></h1>
     <p class="hero-tagline">Authentic prehistoric artifacts with documented history — from single points to museum-grade bannerstones. Every piece guaranteed for life.</p>
     <div class="hero-meta">
@@ -707,32 +654,22 @@
 </section>
 
 <section class="store-section">
-    <div class="sort-bar">
-        <span class="sort-bar-label">Sort:</span>
-        <button class="sort-btn active" data-sort="newest" onclick="sortProducts('newest')">Newest</button>
-        <button class="sort-btn" data-sort="price-asc" onclick="sortProducts('price-asc')">Price ↑</button>
-        <button class="sort-btn" data-sort="price-desc" onclick="sortProducts('price-desc')">Price ↓</button>
-    </div>
-    <div class="filter-bar">
-        <span class="filter-bar-label">Type:</span>
-        <button class="filter-btn active" data-cat="all" onclick="filterCategory('all')">All</button>
-        <button class="filter-btn" data-cat="Points" onclick="filterCategory('Points')">Points</button>
-        <button class="filter-btn" data-cat="Bannerstones" onclick="filterCategory('Bannerstones')">Bannerstones</button>
-        <button class="filter-btn" data-cat="Birdstones" onclick="filterCategory('Birdstones')">Birdstones</button>
-        <button class="filter-btn" data-cat="Pottery" onclick="filterCategory('Pottery')">Pottery</button>
-        <button class="filter-btn" data-cat="Pipes" onclick="filterCategory('Pipes')">Pipes</button>
-        <button class="filter-btn" data-cat="Discoidals" onclick="filterCategory('Discoidals')">Discoidals</button>
-        <button class="filter-btn" data-cat="Axes" onclick="filterCategory('Axes')">Axes</button>
-        <button class="filter-btn" data-cat="Knives" onclick="filterCategory('Knives')">Knives</button>
-        <button class="filter-btn" data-cat="Gorgets" onclick="filterCategory('Gorgets')">Gorgets</button>
-        <button class="filter-btn" data-cat="Beads" onclick="filterCategory('Beads')">Beads</button>
-        <button class="filter-btn" data-cat="Pendants" onclick="filterCategory('Pendants')">Pendants</button>
-        <button class="filter-btn" data-cat="Plummets" onclick="filterCategory('Plummets')">Plummets</button>
-        <button class="filter-btn" data-cat="Fossils" onclick="filterCategory('Fossils')">Fossils</button>
-        <button class="filter-btn" data-cat="Coins" onclick="filterCategory('Coins')">Coins</button>
-        <button class="filter-btn" data-cat="Books" onclick="filterCategory('Books')">Books</button>
-        <button class="filter-btn" data-cat="Merch" onclick="filterCategory('Merch')">Merch</button>
-        <button class="filter-btn" data-cat="Bullion" onclick="filterCategory('Bullion')">Bullion</button>
+    <div class="collection-controls">
+        <div class="collection-views" role="group" aria-label="Listing availability">
+            <button type="button" data-view="available" aria-pressed="true">Available pieces</button>
+            <button type="button" data-view="sold" aria-pressed="false">Sold archive</button>
+        </div>
+        <label>Piece type
+            <select id="piece-type"><option value="all">All pieces</option></select>
+        </label>
+        <label>Sort by
+            <select id="piece-sort">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="price-desc">Price: high to low</option>
+                <option value="price-asc">Price: low to high</option>
+            </select>
+        </label>
     </div>
     <div class="product-grid" id="product-grid">
         <!-- Products rendered here -->
@@ -4366,59 +4303,40 @@ const PRODUCTS = [
     }
 ];
 
-let currentSort = 'newest';
+const typeSelect = document.getElementById('piece-type');
+const sortSelect = document.getElementById('piece-sort');
+const viewButtons = document.querySelectorAll('.collection-views button');
+const listedPieces = PRODUCTS.filter(p => p.availability !== 'removed');
+let currentView = 'available';
 
-function sortProducts(mode) {
-    currentSort = mode;
-    // Update button states
-    document.querySelectorAll('.sort-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.sort === mode);
-    });
-    rememberCollectionView();
-    renderProducts();
+function isSoldPiece(p) {
+    return p.availability === 'sold' || p.tag === 'Sold' || p.price_display === 'Sold';
 }
 
-let currentCategory = 'all';
-
-function filterCategory(cat) {
-    currentCategory = cat;
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.cat === cat);
-    });
-    rememberCollectionView();
-    renderProducts();
+function setCollectionView(view, category, sort) {
+    currentView = view;
+    viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
+    const types = new Set(listedPieces.filter(p => isSoldPiece(p) === (view === 'sold')).map(p => p.category));
+    typeSelect.replaceChildren(new Option('All pieces', 'all'));
+    [...types].sort().forEach(type => typeSelect.add(new Option(type, type)));
+    typeSelect.value = types.has(category) ? category : 'all';
+    for (const option of sortSelect.options) {
+        option.disabled = option.hidden = view === 'sold' && option.value.startsWith('price-');
+    }
+    sortSelect.value = [...sortSelect.options].some(o => !o.disabled && o.value === sort) ? sort : 'newest';
 }
 
 function getFiltered() {
-    let filtered = PRODUCTS.filter(p => p.availability !== 'removed');
-    // Category filter
-    if (currentCategory !== 'all') {
-        filtered = filtered.filter(p => p.category === currentCategory);
-    }
-    // Sort
-    if (currentSort === 'price-asc') {
-        filtered.sort((a, b) => {
-            const aPrice = typeof a.price === 'number' ? a.price : (a.price_display === 'Sold' ? -1 : 999999);
-            const bPrice = typeof b.price === 'number' ? b.price : (b.price_display === 'Sold' ? -1 : 999999);
-            return aPrice - bPrice;
-        });
-    } else if (currentSort === 'price-desc') {
-        filtered.sort((a, b) => {
-            const aPrice = typeof a.price === 'number' ? a.price : (a.price_display === 'Sold' ? -1 : 0);
-            const bPrice = typeof b.price === 'number' ? b.price : (b.price_display === 'Sold' ? -1 : 0);
-            return bPrice - aPrice;
-        });
-    } else {
-        // newest first
-        filtered.sort((a, b) => b.added.localeCompare(a.added));
-    }
-    // Sold items to bottom
-    filtered.sort((a, b) => {
-        const aSold = a.tag === 'Sold' ? 1 : 0;
-        const bSold = b.tag === 'Sold' ? 1 : 0;
-        return aSold - bSold;
+    const filtered = listedPieces.filter(p => isSoldPiece(p) === (currentView === 'sold') &&
+        (typeSelect.value === 'all' || p.category === typeSelect.value));
+    return filtered.sort((a, b) => {
+        const dateOrder = b.added.localeCompare(a.added) || b.collectionNumber - a.collectionNumber;
+        if (sortSelect.value === 'oldest') return -dateOrder;
+        if (sortSelect.value === 'newest') return dateOrder;
+        if ((a.price > 0) !== (b.price > 0)) return a.price > 0 ? -1 : 1;
+        const priceOrder = sortSelect.value === 'price-asc' ? a.price - b.price : b.price - a.price;
+        return priceOrder || dateOrder;
     });
-    return filtered;
 }
 
 function escapeHtml(value) {
@@ -4520,10 +4438,12 @@ function getItemUrl(id) {
 function rememberCollectionView() {
     const url = new URL(window.location.href);
     if (url.searchParams.has('item')) return;
-    if (currentSort === 'newest') url.searchParams.delete('sort');
-    else url.searchParams.set('sort', currentSort);
-    if (currentCategory === 'all') url.searchParams.delete('category');
-    else url.searchParams.set('category', currentCategory);
+    if (currentView === 'sold') url.searchParams.set('view', 'sold');
+    else url.searchParams.delete('view');
+    if (sortSelect.value === 'newest') url.searchParams.delete('sort');
+    else url.searchParams.set('sort', sortSelect.value);
+    if (typeSelect.value === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category', typeSelect.value);
     history.replaceState(null, '', url.pathname + url.search);
 }
 let photoOverlayPid = null;
@@ -4565,8 +4485,9 @@ function openPhotoOverlay(pid) {
     overlay.removeAttribute('aria-modal');
     const backUrl = new URL(window.location.href);
     backUrl.searchParams.delete('item');
+    if (isSoldPiece(p)) backUrl.searchParams.set('view', 'sold');
     const back = overlay.querySelector('.photo-overlay-close');
-    back.outerHTML = `<a class="collection-back" href="${escapeHtml(backUrl.pathname + backUrl.search)}">← Back to all listings</a>`;
+    back.outerHTML = `<a class="collection-back" href="${escapeHtml(backUrl.pathname + backUrl.search)}">← Back to ${isSoldPiece(p) ? 'sold archive' : 'collection'}</a>`;
     const sold = p.tag === 'Sold' || p.price_display === 'Sold';
     desc.insertAdjacentHTML('beforebegin', `<div class="detail-purchase"><strong>${getProductPriceHtml(p)}</strong>${sold ? '' : getPurchaseActionsHtml(p)}</div>`);
     const panel = overlay.querySelector('.photo-overlay-inner');
@@ -4629,12 +4550,19 @@ function messageUs(id) {
 }
 
 const route = new URLSearchParams(window.location.search);
-const sortMode = route.get('sort');
-if (['newest', 'price-asc', 'price-desc'].includes(sortMode)) currentSort = sortMode;
-const category = route.get('category');
-if (PRODUCTS.some(p => p.category === category)) currentCategory = category;
-document.querySelectorAll('.sort-btn').forEach(b => b.classList.toggle('active', b.dataset.sort === currentSort));
-document.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.cat === currentCategory));
+const linkedPiece = listedPieces.find(p => p.id === route.get('item'));
+setCollectionView(route.get('view') === 'sold' || (linkedPiece && isSoldPiece(linkedPiece)) ? 'sold' : 'available',
+    route.get('category'), route.get('sort'));
+function updateCollection() {
+    rememberCollectionView();
+    renderProducts();
+}
+viewButtons.forEach(button => button.addEventListener('click', () => {
+    setCollectionView(button.dataset.view, typeSelect.value, sortSelect.value);
+    updateCollection();
+}));
+typeSelect.addEventListener('change', updateCollection);
+sortSelect.addEventListener('change', updateCollection);
 renderProducts();
 if (route.has('item')) {
     const item = PRODUCTS.find(p => p.id === route.get('item') && p.availability !== 'removed');
