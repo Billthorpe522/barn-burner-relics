@@ -3,6 +3,11 @@ window.BBR_SHOPIFY = {
   "enabled": true,
   "domain": "0fde0c-md.myshopify.com",
   "products": {
+    "facebook-3069651566703372": {
+        "variantId": "47480911134767",
+        "approvedPrice": 9715,
+        "ready": true
+    },
     "facebook-3061829930818869": {
         "variantId": "47409616027695",
         "approvedPrice": null,
