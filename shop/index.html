@@ -78,6 +78,14 @@
             padding-bottom: 6px; border-bottom: 1px solid #8b4513;
             margin-bottom: 24px;
         }
+        #collection-jump {
+            color: var(--gold);
+            text-decoration: underline;
+            text-underline-offset: 5px;
+            padding: 10px 0;
+        }
+        #collection-jump::after { content: " ↓"; }
+        #listings { scroll-margin-top: 1rem; }
         .hero h1 {
             font-family: 'Playfair Display', Georgia, serif;
             font-weight: 700;
@@ -645,7 +653,7 @@
 <main id="main" tabindex="-1">
 <noscript><p style="padding:1.5rem;text-align:center">Enable JavaScript to browse the collection. <a href="/contact-us/">Contact us</a> for help.</p></noscript>
 <section class="hero">
-    <span class="hero-eyebrow">The Collection</span>
+    <a class="hero-eyebrow" id="collection-jump" href="#listings">Items available now</a>
     <h1>Real pieces.<br><em>Real provenance.</em></h1>
     <p class="hero-tagline">Authentic prehistoric artifacts with documented history — from single points to museum-grade bannerstones. Every piece guaranteed for life.</p>
     <div class="hero-meta">
@@ -654,7 +662,7 @@
     </div>
 </section>
 
-<section class="store-section">
+<section class="store-section" id="listings" tabindex="-1">
     <div class="collection-controls">
         <div class="collection-views" role="group" aria-label="Listing availability">
             <button type="button" data-view="available" aria-pressed="true">Available pieces</button>
@@ -4316,6 +4324,8 @@ function isSoldPiece(p) {
 
 function setCollectionView(view, category, sort) {
     currentView = view;
+    document.getElementById('collection-jump').textContent =
+        view === 'sold' ? 'Sold archive' : 'Items available now';
     viewButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.view === view)));
     const types = new Set(listedPieces.filter(p => isSoldPiece(p) === (view === 'sold')).map(p => p.category));
     typeSelect.replaceChildren(new Option('All pieces', 'all'));
