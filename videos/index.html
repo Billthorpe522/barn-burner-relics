@@ -8,17 +8,17 @@
 <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin">
 <meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=()">
 <title>Videos · Barn Burner Relics</title>
-<meta name="description" content="Watch Barn Burner Relics videos — artifact deep-dives, recent finds, behind-the-scenes, and Shorts. New videos every week.">
+<meta name="description" content="Browse Barn Burner Relics auction previews, artifact showcases, identification guides and collector interviews on YouTube.">
 <link rel="canonical" href="https://barnburnerrelics.net/videos/">
 <meta property="og:title" content="Videos · Barn Burner Relics">
-<meta property="og:description" content="Artifact deep-dives, recent finds, behind-the-scenes, and Shorts. New videos every week.">
+<meta property="og:description" content="Browse Barn Burner Relics auction previews, artifact showcases, identification guides and collector interviews on YouTube.">
 <meta property="og:image" content="https://barnburnerrelics.net/images/bbr-logo.jpg">
 <meta property="og:url" content="https://barnburnerrelics.net/videos/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Barn Burner Relics">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Videos · Barn Burner Relics">
-<meta name="twitter:description" content="Artifact deep-dives, recent finds, behind-the-scenes, and Shorts. New videos every week.">
+<meta name="twitter:description" content="Browse Barn Burner Relics auction previews, artifact showcases, identification guides and collector interviews on YouTube.">
 <meta name="twitter:image" content="https://barnburnerrelics.net/images/bbr-logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,134 +26,49 @@
 <link rel="icon" type="image/x-icon" href="../favicon.ico">
 
 <style>
-
-:root {
-    --bg: #0d0d0d;
-    --bg-soft: #14110e;
-    --bg-card: #1a1410;
-    --border: #2a2018;
-    --cream: #f5f0e8;
-    --cream-dim: #d4c8a8;
-    --gold: #d4a853;
-    --gold-bright: #ffd700;
-    --oxblood: #8b4513;
-    --taupe: #8b7355;
+* { box-sizing:border-box; margin:0; padding:0 }
+a { text-decoration:none; color:inherit }
+.cinema { max-width:calc(var(--bbr-width) + 2 * var(--bbr-gutter)); margin:auto; padding:0 var(--bbr-gutter) 3rem }
+.billboard { position:relative; isolation:isolate; overflow:hidden; border-bottom:1px solid var(--border) }
+.billboard img { position:absolute; right:0; width:68%; height:100%; object-fit:cover; z-index:-2 }
+.billboard::before { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#14100d 33%,#14100dd9 44%,#14100d22 78%),linear-gradient(0deg,#14100d66,transparent); z-index:-1 }
+.intro { max-width:calc(var(--bbr-width) + 2 * var(--bbr-gutter)); margin:auto; padding:clamp(2rem,4vw,4rem) var(--bbr-gutter) }
+.label,.action,.more { font:600 .93rem/1.45 var(--bbr-ui); color:var(--gold-bright) }
+.label { display:block; text-transform:uppercase; letter-spacing:.17em; font-size:.75rem }
+.intro h1 { margin:.65rem 0 1.5rem }
+.intro em { color:var(--gold-bright); font-weight:400 }
+.intro a { display:inline-flex; align-items:center; gap:.7rem; background:var(--gold); color:var(--bg); padding:.8rem 1.25rem; border-radius:3px }
+.intro a:hover { background:var(--gold-bright) }
+.cinema h2 { display:flex; align-items:center; gap:1.5rem; margin:2.4rem 0 1.25rem; font-size:clamp(1.65rem,3vw,2.15rem) }
+.cinema h2::after { content:""; flex:1; height:1px; background:var(--border) }
+.shelf,.films { display:grid; grid-template-columns:repeat(4,1fr); gap:1rem }
+.shelf a,.films a { display:flex; flex-direction:column; background:var(--bg-card); border:1px solid var(--border); border-radius:5px; overflow:hidden }
+.shelf a { padding:1.45rem; background:linear-gradient(130deg,#2c2117,var(--bg-soft)) }
+.shelf a > svg { color:var(--gold); margin-bottom:1.1rem }
+.cinema h3 { font:400 1.48rem/1.25 var(--bbr-heading); margin-bottom:.55rem }
+.cinema p { color:var(--cream-dim); font-size:1rem; line-height:1.55; margin-bottom:1.25rem }
+.shelf .action { margin-top:auto }
+.shelf a:hover,.films a:hover { border-color:var(--gold) }
+.shelf a:hover .action,.films a:hover h3,.more a:hover { text-decoration:underline; text-underline-offset:4px }
+.films { grid-template-columns:repeat(2,1fr) }
+.films img { width:100%; aspect-ratio:16/9; object-fit:cover }
+.films div { padding:1.35rem }
+.films h3 { margin-top:.65rem }
+.films p { margin:0 }
+.more { display:flex; flex-wrap:wrap; gap:.3rem 1.8rem; margin-top:2rem }
+.more a { padding:.8rem 0 }
+@media(max-width:1050px) { .shelf { grid-template-columns:repeat(2,1fr) } }
+@media(max-width:700px) {
+  .billboard img { width:100% }
+  .billboard::before { background:linear-gradient(90deg,#100c09f5,#100c0980),linear-gradient(0deg,#100c0980,transparent) }
+  .films,.shelf { grid-template-columns:1fr }
+  .shelf a { display:grid; grid-template-columns:38px 1fr; column-gap:1rem; padding:1.15rem }
+  .shelf a > svg { grid-row:1/4; width:36px }
+  .shelf p { margin-bottom:.75rem }
+  .cinema h2 { margin-top:1.8rem }
 }
-
-.skip-nav {
-    position: absolute; top: -100px; left: 0;
-    background: var(--gold); color: var(--bg);
-    padding: .75rem 1.25rem; z-index: 9999;
-    font-weight: 600; font-family: 'Cormorant Garamond', Georgia, serif;
-}
-.skip-nav:focus { top: 0; }
-:focus-visible {
-    outline: 2px solid var(--gold);
-    outline-offset: 2px;
-    border-radius: 2px;
-}
-
-*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-    font-family: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-    background: var(--bg);
-    color: var(--cream);
-    line-height: 1.5;
-    font-size: 21px;
-    -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-
-/* === NAV (same as social) === */
-.site-nav {
-    display: flex; align-items: center; justify-content: space-between;
-    padding: 16px 24px; background: var(--bg-soft);
-    border-bottom: 1px solid var(--border);
-    position: sticky; top: 0; z-index: 100;
-}
-.site-nav-brand {
-    display: flex; align-items: center; gap: 10px;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-weight: 700; font-size: 18px; color: var(--cream);
-}
-.site-nav-brand-mark {
-    width: 32px; height: 32px; border-radius: 50%;
-    background: var(--gold); color: var(--bg);
-    display: flex; align-items: center; justify-content: center;
-    font-size: 14px; font-weight: 700;
-}
-.site-nav-links { display: flex; gap: 8px; }
-.site-nav-links a {
-    padding: 6px 12px; border-radius: 4px;
-    color: var(--cream-dim); font-size: 15px;
-    transition: color .15s, background .15s;
-}
-.site-nav-links a:hover { color: var(--gold); background: rgba(212,168,83,.1); }
-.site-nav-links a.active { color: var(--gold); font-weight: 600; }
-
-@media (max-width: 640px) {
-    .site-nav { flex-direction: column; gap: 10px; padding: 12px 16px; }
-    .site-nav-links { gap: 10px; font-size: 15px; flex-wrap: nowrap; }
-    .site-nav-links a { white-space: nowrap; text-transform: none; letter-spacing: 0; }
-}
-
-.wrap { max-width: 560px; margin: 0 auto; padding: 56px 24px 72px; }
-
-.brand-lockup { text-align: center; margin-bottom: 14px; }
-.brand-lockup img { width: 120px; height: 120px; object-fit: cover; border-radius: 50%; border: 2px solid var(--border); margin: 0 auto 18px; }
-h1 {
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 30px; font-weight: 700; text-align: center;
-    margin-bottom: 10px;
-}
-.lede {
-    text-align: center; color: var(--cream-dim); font-size: 16px;
-    margin-bottom: 40px; font-style: italic;
-}
-
-.link-card {
-    display: flex; align-items: center; gap: 16px;
-    background: var(--bg-card); border: 1px solid var(--border);
-    border-radius: 4px; padding: 18px 20px; margin-bottom: 14px;
-    transition: border-color .15s, transform .15s;
-}
-.link-card:hover { border-color: var(--gold); transform: translateY(-1px); }
-.link-card .glyph {
-    flex: 0 0 44px; height: 44px; border-radius: 4px;
-    display: flex; align-items: center; justify-content: center;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 20px; font-weight: 700; color: var(--bg);
-    background: var(--gold);
-}
-.link-card.yt .glyph { background: #c00; color: #fff; }
-.link-card .text { flex: 1; }
-.link-card .text strong { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 17px; color: var(--cream); font-weight: 600; }
-.link-card .text span { font-size: 14px; color: var(--cream-dim); }
-.link-card .arrow { color: var(--gold); font-size: 18px; }
-
-.note {
-    margin-top: 36px; padding: 18px 20px;
-    border: 1px dashed var(--taupe); border-radius: 4px;
-    color: var(--cream-dim); font-size: 14.5px; text-align: center;
-}
-.note a { color: var(--gold); text-decoration: underline; }
-
-footer {
-    text-align: center; padding: 32px 24px 24px;
-    border-top: 1px solid var(--border);
-    color: var(--taupe); font-size: 14px; letter-spacing: 1px;
-}
-footer .links {
-    display: flex; flex-wrap: wrap; justify-content: center;
-    gap: 8px 22px; margin-bottom: 12px;
-}
-footer .links a { color: var(--cream-dim); font-size: 14px; letter-spacing: 0.5px; border-bottom: 1px solid transparent; transition: color .15s, border-color .15s; }
-footer .links a:hover { color: var(--gold); border-bottom-color: var(--gold); }
-footer .copy { margin-top: 14px; font-size: 14px; color: var(--taupe); }
-
 </style>
-<link rel="stylesheet" href="/assets/site.css?v=20261031-mobile-nav">
+<link rel="stylesheet" href="/assets/site.css?v=20261216-videos">
 <script defer src="/assets/site.js?v=20260905c"></script>
 </head>
 <body class="bbr-theme bbr-videos">
@@ -167,72 +82,78 @@ footer .copy { margin-top: 14px; font-size: 14px; color: var(--taupe); }
 <a href="/gallery/">Auction</a>
 <a href="/shows/">Shows</a>
 <a href="/library/">Library</a>
+<a href="/videos/" aria-current="page">Videos</a>
 <a href="/social/">Socials</a></div>
 </nav></header>
 
 <main id="main" tabindex="-1">
-<div class="wrap">
-    <div class="brand-lockup">
-        <img src="../brand-assets/logo/logo-new-barn-flames-arrowhead.jpg" alt="Barn Burner Relics Inc logo">
+  <div class="billboard">
+    <img src="/gallery/img/2026-12-12/01.webp" alt="" fetchpriority="high">
+    <div class="intro">
+      <span class="label">Barn Burner Relics &nbsp; / &nbsp; Videos</span>
+      <h1>Artifacts <em>up close</em></h1>
+      <a class="action" href="https://www.youtube.com/@BarnBurnerRelics"><span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0v12l10-6z"/></svg></span> Watch on YouTube</a>
     </div>
-    <h1>Videos</h1>
-    <p class="lede">Artifact deep-dives, recent finds, and what makes a piece real.</p>
-
-    <a class="link-card yt" href="https://www.youtube.com/watch?v=6oyRPWQ5oXs" target="_blank" rel="noopener">
-        <span class="glyph">▶</span>
-        <span class="text"><strong>Native American Pottery: A Collector’s Guide</strong><span>Watch the full 9-minute guide to Mississippian and Caddo pottery</span></span>
-        <span class="arrow">→</span>
-    </a>
-    <a class="link-card yt" href="https://www.youtube.com/watch?v=WPugJ6D-dIg" target="_blank" rel="noopener">
-        <span class="glyph">▶</span>
-        <span class="text"><strong>A Conversation with Dr. Kent Westbrook</strong><span>Watch the full 6-minute interview from the Marshall, Texas artifact convention</span></span>
-        <span class="arrow">→</span>
-    </a>
-
-    <!-- YouTube Shorts -->
-    <a class="link-card yt" href="https://www.youtube.com/@barnburnerrelics/shorts" target="_blank" rel="noopener">
-        <span class="glyph">▶</span>
-        <span class="text">
-            <strong>YouTube Shorts</strong>
-            <span>Quick artifact stories, closeups, and highlights from our interviews</span>
-        </span>
-        <span class="arrow">→</span>
-    </a>
-
-    <!-- Full channel -->
-    <a class="link-card yt" href="https://www.youtube.com/@barnburnerrelics" target="_blank" rel="noopener">
-        <span class="glyph">▶</span>
-        <span class="text">
-            <strong>Full YouTube Channel</strong>
-            <span>Full interviews, collector guides, and stories behind the pieces</span>
-        </span>
-        <span class="arrow">→</span>
-    </a>
-
-    <!-- Facebook Reels -->
-    <a class="link-card" href="https://www.facebook.com/groups/910205539314663/" target="_blank" rel="noopener">
-        <span class="glyph">f</span>
-        <span class="text">
-            <strong>Facebook Reels</strong>
-            <span>Same clips as Shorts, posted in the Monday auction group</span>
-        </span>
-        <span class="arrow">→</span>
-    </a>
-
-    <!-- TikTok -->
-    <a class="link-card" href="https://www.tiktok.com/@barn.burner.relic" target="_blank" rel="noopener">
-        <span class="glyph">♪</span>
-        <span class="text">
-            <strong>TikTok</strong>
-            <span>Short-form artifact clips — same hero-lit pieces as YouTube</span>
-        </span>
-        <span class="arrow">→</span>
-    </a>
-
-    <div class="note">
-        Follow the <a href="https://www.youtube.com/@barnburnerrelics" target="_blank" rel="noopener">YouTube channel</a> for new interviews and artifact stories. Explore <a href="/shop/">available pieces</a> or see the <a href="/gallery/">latest auction preview</a>.
-    </div>
-</div>
+  </div>
+  <div class="cinema">
+    <section>
+      <h2>Explore playlists</h2>
+      <div class="shelf">
+        <a href="https://www.youtube.com/playlist?list=PLYn8HGtCMQkE">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M8 19 24 3l6 6-16 16z M11 16l6 6m4-16 6 6M20 19l19 19 4-4-19-19M4 43h22l-2-5H6z"/></svg>
+          <h3>Auction Previews</h3>
+          <p>Browse past lineups, including pieces from the Gale Highsmith collection.</p>
+          <span class="action">View playlist <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></span>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLJzaBK3fMEbU">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M24 3Q13 14 8 35l10-3-2 10q8-3 16 0l-2-10 10 3Q35 14 24 3ZM24 9v28m-9-12 9 6 9-6m-14-8 5 4 5-4"/></svg>
+          <h3>Artifact Showcases</h3>
+          <p>See the polish on a birdstone or the flaking along a Scottsbluff knife.</p>
+          <span class="action">View playlist <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></span>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLPTHb9kE19qU">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M14 6h20v4Q28 15 38 20C47 29 37 41 30 43H18C11 41 1 29 10 20Q20 15 14 10zM14 10h20M10 20h28M7 29h34M10 21l7 7 7-7 7 7 7-7"/></svg>
+          <h3>Collector Guides</h3>
+          <p>Learn to identify pottery forms and compare the materials collectors look for.</p>
+          <span class="action">View playlist <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></span>
+        </a>
+        <a href="https://www.youtube.com/playlist?list=PLWbMl95bQk3c">
+          <svg aria-hidden="true" width="42" height="42" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M17 12a7 7 0 0 1 14 0v12a7 7 0 0 1-14 0ZM11 22v2a13 13 0 0 0 26 0v-2M24 37v6m-8 0h16M17 15h5m-5 5h5"/></svg>
+          <h3>Interviews</h3>
+          <p>Hear collectors tell their stories, starting with Dr. Kent Westbrook in Texas.</p>
+          <span class="action">View playlist <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></span>
+        </a>
+      </div>
+    </section>
+    <section>
+      <h2>Featured videos</h2>
+      <div class="films">
+        <a href="https://www.youtube.com/watch?v=6oyRPWQ5oXs">
+          <img src="https://i.ytimg.com/vi/6oyRPWQ5oXs/hqdefault.jpg" alt="" loading="lazy">
+          <div>
+            <span class="label"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0v12l10-6z"/></svg> &nbsp; Collector guide</span>
+            <h3>Native American Pottery: A Collector’s Guide</h3>
+            <p>A closer look at Mississippian and Caddo pottery.</p>
+          </div>
+        </a>
+        <a href="https://www.youtube.com/watch?v=WPugJ6D-dIg">
+          <img src="https://i.ytimg.com/vi/WPugJ6D-dIg/hqdefault.jpg" alt="" loading="lazy">
+          <div>
+            <span class="label"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0v12l10-6z"/></svg> &nbsp; Interview</span>
+            <h3>A Conversation with Dr. Kent Westbrook</h3>
+            <p>Recorded at the Marshall, Texas Arrowhead Convention.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+    <nav class="more" aria-label="More from Barn Burner Relics">
+      <a href="https://www.youtube.com/@BarnBurnerRelics/shorts">YouTube Shorts <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></a>
+      <a href="https://www.youtube.com/@BarnBurnerRelics/playlists">All playlists <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></a>
+      <a href="https://www.facebook.com/groups/910205539314663/">Facebook Group <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></a>
+      <a href="https://www.tiktok.com/@barn.burner.relic">TikTok <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path stroke="currentColor" stroke-width="1.5" fill="none" d="M2 10l8-8M2 2h8v8"/></svg></a>
+      <a href="/gallery/">Current auction gallery</a>
+    </nav>
+  </div>
 </main>
 
 <footer class="bbr-footer">

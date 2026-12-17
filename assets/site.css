@@ -243,6 +243,8 @@ body.bbr-theme { margin: 0; padding: 0; display: block; min-height: 100vh;
   .bbr-theme .bbr-footer-about { grid-column: 1/-1; }
   .bbr-theme .site-nav { display: grid; grid-template-columns: 44px minmax(0,1fr); gap: .75rem; padding: .5rem .75rem; }
   .bbr-theme .site-nav-links { display: grid; grid-template-columns: auto auto auto; gap: 0 .5rem; justify-content: stretch; }
+  /* On phones the BBR mark already links home. Keep six links in two rows. */
+  .bbr-theme .site-nav-links a[href="/"] { display: none; }
   .bbr-theme .site-nav-brand { min-height: 44px; justify-content: center; }
   .bbr-theme .site-nav-brand-mark { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
   .bbr-theme .site-nav-brand-text { display: none; }
