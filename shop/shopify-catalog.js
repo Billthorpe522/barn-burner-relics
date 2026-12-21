@@ -3,6 +3,41 @@ window.BBR_SHOPIFY = {
   "enabled": true,
   "domain": "0fde0c-md.myshopify.com",
   "products": {
+    "facebook-3074514202883775": {
+        "variantId": "47503849390127",
+        "approvedPrice": 5670,
+        "ready": true
+    },
+    "facebook-3074537772881418": {
+        "variantId": "47503849422895",
+        "approvedPrice": 10795,
+        "ready": true
+    },
+    "facebook-3074586482876547": {
+        "variantId": "47503849455663",
+        "approvedPrice": 3510,
+        "ready": true
+    },
+    "facebook-3074646369537225": {
+        "variantId": "47503849488431",
+        "approvedPrice": 2695,
+        "ready": true
+    },
+    "facebook-3074652592869936": {
+        "variantId": "47503849521199",
+        "approvedPrice": 1080,
+        "ready": true
+    },
+    "facebook-3074656736202855": {
+        "variantId": "47503849553967",
+        "approvedPrice": 1075,
+        "ready": true
+    },
+    "facebook-3074669366201592": {
+        "variantId": "47503850242095",
+        "approvedPrice": 300,
+        "ready": true
+    },
     "facebook-3069651566703372": {
         "variantId": "47480911134767",
         "approvedPrice": 9715,
