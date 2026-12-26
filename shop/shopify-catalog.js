@@ -586,8 +586,8 @@ window.BBR_SHOPIFY = {
     },
     "ebay-267794573730": {
       "variantId": "46248167145519",
-      "approvedPrice": 3200,
-      "ready": true
+      "approvedPrice": 0,
+      "ready": false
     },
     "ebay-267794491423": {
       "variantId": "46248167342127",
