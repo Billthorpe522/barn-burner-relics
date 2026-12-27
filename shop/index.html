@@ -634,6 +634,7 @@
 <link rel="stylesheet" href="/assets/sale-prices.css?v=20260928">
 <link rel="stylesheet" href="/shop/listing-textures.css?v=20261030">
 <script defer src="/assets/site.js?v=20260905d"></script>
+<script defer src="/assets/actions.js?v=20261227"></script>
 </head>
 <body class="bbr-theme bbr-shop">
 <a class="skip-nav" href="#main">Skip to main content</a>
@@ -4983,13 +4984,17 @@ function purchaseOrInquire(id) {
     const product = PRODUCTS.find(p => p.id === id);
     if (!product || product.availability !== 'available') return;
     const checkoutUrl = getShopifyCheckoutUrl(product);
-    if (checkoutUrl) window.location.href = checkoutUrl;
+    if (checkoutUrl) {
+        window.bbrCount?.('buy',product.collectionNumber);
+        window.location.href = checkoutUrl;
+    }
     else messageUs(id);
 }
 
 function messageUs(id) {
     const product = PRODUCTS.find(p => p.id === id);
     if (!product || product.availability !== 'available') return;
+    window.bbrCount?.('email',product.collectionNumber);
     const priceText = product.tag === 'Sold' || product.price_display === 'Sold'
         ? 'Sold'
         : product.price_display === 'Inquire' || product.price === 0
