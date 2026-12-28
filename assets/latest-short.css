@@ -1,0 +1,20 @@
+.barn-short {width:min(100%,23rem);justify-self:center;text-align:center;color:var(--cream)}
+.short-label {display:flex;align-items:center;gap:1rem;color:var(--gold);font:600 .76rem/1.5 var(--bbr-ui);letter-spacing:.14em;text-transform:uppercase}
+.short-label:before,.short-label:after {content:"";flex:1;height:1px;background:var(--border-hover)}
+.short-frame {width:min(100%,clamp(14rem,31vh,18rem));margin:1rem auto;padding:6px;border:1px solid var(--gold-dim);background:#100c08;box-shadow:0 10px 30px #0005,inset 0 0 0 3px var(--bg-elev)}
+.short-frame :is(.short-play,iframe) {display:block;width:100%;aspect-ratio:9/16;position:relative;border:0;overflow:hidden;background:black}
+.short-play img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.short-play:after {content:"";position:absolute;inset:0;margin:auto;width:68px;height:48px;border-radius:14px;background:#c21e19 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 68 48'%3E%3Cpath fill='white' d='M28 13L47 24L28 35Z'/%3E%3C/svg%3E") center/cover;box-shadow:0 3px 15px #0006}
+.short-play:hover:after {background-color:#ed2019}
+.barn-short .short-title {display:block;color:var(--cream);font:1.125rem/1.4 var(--bbr-body);text-wrap:balance;text-decoration:none}
+.barn-short .short-title:hover {text-decoration:underline}
+.barn-short .short-sub {display:inline-block;margin-top:.85rem;border:1px solid var(--border-hover);padding:.75rem 1rem;color:var(--gold-bright);font:600 .93rem/1.25 var(--bbr-ui);text-decoration:none}
+.barn-short .short-sub:hover {background:var(--gold);color:var(--bg)}
+@media(min-width:1001px){.bbr-home .hero-inner {grid-template-columns:1.35fr 1fr;max-width:1100px}}
+.short-play:after {bottom:24%}
+.short-jump {display:none}
+@media(max-width:1000px){
+ .bbr-home .short-jump {display:inline-block;padding:.8rem .5rem;color:var(--gold-bright);font:600 .9rem/1.3 var(--bbr-ui);text-underline-offset:4px}
+ #latest-short {scroll-margin-top:6rem}
+ .short-frame {width:min(100%,clamp(13rem,29svh,17rem))}
+}
