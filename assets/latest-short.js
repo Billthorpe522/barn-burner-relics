@@ -14,6 +14,7 @@
    play.replaceWith(frame);
    frame.focus({preventScroll:true});
  });
+ if(card.hasAttribute('data-pinned'))return;
  fetch('/latest-short').then(r=>r.json()).then(data=>{
    if(!play.isConnected||!/^[-_a-zA-Z0-9]{11}$/.test(data.id)||!data.title)return;
    id=data.id;
